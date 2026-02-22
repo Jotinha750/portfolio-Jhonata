@@ -1,0 +1,199 @@
+/* Reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Body e cores gerais */
+body {
+    background-color: #0f172a;
+    color: #e2e8f0;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding-top: 120px; /* espaço para header fixo */
+}
+
+/* Header */
+header {
+    background: #0789d400;
+    text-align: center;
+    padding: 15px 20px;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+/* Menu */
+.menu {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+}
+
+.menu a {
+    text-decoration: none;
+    color: #e2e8f0;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #3e79f7;
+}
+
+.ativo {
+    color: #3e79f7;
+    border-bottom: 2px solid #3e79f7;
+}
+
+/* Sections gerais */
+section {
+    padding: 15px 20px;
+}
+
+section h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+/* Cards (Sobre, Projetos, Formação, Contato) */
+.card {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 30px;
+    background-color: #1e293b;
+    border-radius: 10px;
+}
+
+.card p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.card ul {
+    margin: 15px 0 20px 20px;
+}
+
+.card li {
+    margin-bottom: 8px;
+}
+
+/* Sobre mim com foto */
+.sobre-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap; /* para telas pequenas */
+}
+
+.foto-sobre {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.sobre-texto p {
+    line-height: 1.6;
+}
+
+/* Formulário de contato */
+form {
+    max-width: 400px;
+    margin: 20px auto;
+    text-align: center;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 8px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    border: none;
+}
+
+button {
+    padding: 10px 20px;
+    background: #3e79f7;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2c5edb;
+}
+
+/* Container da section Sobre mim */
+.sobre-container {
+    display: flex;
+    align-items: center;       /* centraliza verticalmente em relação ao texto */
+    justify-content: center;    /* centraliza horizontalmente */
+    gap: 20px;                  /* espaço entre foto e texto */
+    flex-wrap: wrap;            /* permite quebrar em telas pequenas */
+}
+
+/* Foto */
+.foto-sobre {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;        /* deixa a foto redonda */
+    object-fit: cover;          /* mantém proporção da imagem */
+}
+
+/* Texto */
+.sobre-texto {
+    max-width: 600px;          /* limite para o texto não ficar muito largo */
+}
+
+/* Mobile: coloca foto acima do texto e centraliza tudo */
+@media (max-width: 600px) {
+    .sobre-container {
+        flex-direction: column;  /* foto em cima do texto */
+        align-items: center;     /* centraliza horizontalmente */
+        text-align: center;      /* centraliza o texto */
+    }
+}
+
+/* Vídeo de fundo */
+#video-background {
+    position: fixed;      /* fixa na tela */
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;    /* cobre toda a tela sem distorcer */
+    z-index: -1;          /* fica atrás de todo o conteúdo */
+}
+
+/* Conteúdo sobre o vídeo */
+body, header, section {
+    position: relative;   /* garante que fique acima do vídeo */
+    z-index: 1;
+}
+
+.card {
+  opacity: 0;                   /* Começa invisível */
+  transform: translateY(30px);  /* Levemente deslocado para baixo */
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out; 
+  /* Transição suave: opacidade e posição */
+}
+
+.card.visible {
+  opacity: 1;                   /* Fica visível */
+  transform: translateY(0);     /* Volta à posição original */
+}
+
+footer {
+    text-align: center;       /* centraliza o texto */
+    padding: 20px;
+    font-size: 14px;
+    margin-top: 40px;
+}
